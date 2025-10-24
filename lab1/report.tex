@@ -1,0 +1,262 @@
+\documentclass[12pt, a4paper]{article}
+\usepackage{lwarp-fullpage}
+\usepackage[T1]{fontenc}
+\usepackage{multicol}
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\renewcommand{\thefigure}{\textbf{\arabic{section}.\arabic{subsection}.\arabic{figure}}}
+\renewcommand{\figurename}{\textbf{Wykres}}
+\renewcommand{\thetable}{\textbf{\arabic{section}.\arabic{subsection}.\arabic{table}}}
+\renewcommand{\tablename}{\textbf{Tabela}}
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    filecolor=black,      
+    urlcolor=black,
+    pdftitle={Predykaty geometryczne},
+    pdfauthor={Jan Gawroński},
+    pdfpagemode=FullScreen,
+    }
+
+\title{\huge{Sprawozdanie z ćwiczenia 1.} \break \Large{Predykaty geometryczne} }
+\author{\large{Jan Gawroński}}
+\date{22.10.2024}
+
+\begin{document}
+  \maketitle
+  \section{Realizacja ćwiczenia}
+    Wygenerowano 4 zbiory punktów używając funkcji random() z biblioteki random:
+    \begin{enumerate}[label=\alph*)]
+      \item \label{set:a} \(10^5\) punktów ze zbioru \([-1000, 1000]^2\),
+      \item \label{set:b} \(10^5\) punktów ze zbioru \([-10^{14}, 10^{14}]^2\),
+      \item \label{set:c} 1000 punktów leżących na okręgu o środku \(O=(0,0)\) i promieniu \(R=100\),
+      \item \label{set:d} 1000 punktów ze zbioru \([-1000, 1000]^2\) leżących na prostej wyznaczonej przez wektor \((\textbf{a}, \textbf{b})\), gdzie  \(\textbf{a} = [-1.0, 0.0]\), \(\textbf{b}=[1.0, 0.1]\).
+    \end{enumerate}
+    Następnie do sprawdzenia, gdzie w stosunku do prostej wyznaczonej przez wektor \((\textbf{a}, \textbf{b})\), leży punkt \(c\) zastosowano 4 metody liczenia wyznacznika:
+    \begin{multicols}{2}
+      \begin{itemize}
+        \item własną funkcję det\_3x3 licząca wyznacznik macierzy 3x3:
+          \vspace{0.65cm}
+          \[det\_3x3(a, b, c)=
+          \begin{vmatrix}
+            a_x & a_y & 1\\
+            b_x & b_y & 1\\
+            c_x & c_y & 1
+          \end{vmatrix}
+          \]
+          \vfill
+          \vspace{.1cm}
+        \item własną funkcję det\_2x2 licząca wyznacznik macierzy 2x2:
+          \[det\_2x2(a, b, c)=
+          \begin{vmatrix}
+            a_x-c_x & a_y-c_y\\
+            b_x-c_x & b_y-c_y\\
+          \end{vmatrix}
+          \]
+          \columnbreak
+        \item funkcję biblioteczną linalg.det() z biblioteki NumPy licząca wyznacznik macierzy 3x3:
+          \[det\_3x3\_lib(a,b,c)=
+          \begin{vmatrix}
+            a_x & a_y & 1\\
+            b_x & b_y & 1\\
+            c_x & c_y & 1
+          \end{vmatrix}
+          \]
+        \item funkcję biblioteczną linalg.det() z biblioteki NumPy licząca wyznacznik macierzy 2x2:
+          \[det\_2x2\_lib(a, b, c)=
+          \begin{vmatrix}
+            a_x-c_x & a_y-c_y\\
+            b_x-c_x & b_y-c_y\\
+          \end{vmatrix}
+          \]
+      \end{itemize}
+    \end{multicols}
+    \noindent
+    Dla porównaniu podczas obliczeń zastosowano precyzję 64- oraz 32-bitową, a także różne tolerancje dla zera \(\varepsilon=\{0, 10^{-14}, 10^{-12}, 10^{-10}, 10^{-8}\}\).
+    \pagebreak
+  \section{Wynika i analiza}
+      \subsection{Zbiór \ref{set:a}}
+      Dla punktów ze zbioru \ref{set:a} dla każdej funkcji do wyliczenia wyznacznika, precyzji i tolerancji wynik to:
+      \begin{itemize}
+        \item po lewej: 50357,
+        \item na linii: 0,
+        \item po prawej: 49643.
+      \end{itemize}
+      \begin{figure}[H]
+        \includegraphics{./images/Uniform_1000_float64_0_calculate_2x2_determinant.png}
+        \captionsetup{format=plain, labelsep=colon}
+        \caption{Graficzne przedstawienie punktów ze zbioru \ref{set:a}}
+        \label{fig:a}
+      \end{figure}
+      \pagebreak
+      \subsection{Zbiór \ref{set:a}}
+        Dla zbioru \ref{set:b} dla każdej tolerancji wynik jest ten sam, ale różnią dla innych własności:
+        \begin{table}[H]
+          \begin{tabular}{|p{3.7cm}|p{3.7cm}|p{3.7cm}|p{3.7cm}|}
+            \hline
+            Funkcja do wyliczania wyznacznika & Liczba punktów po lewej & Liczba punktów na linii & Liczba punktów po prawej\\
+            \hline
+            \multicolumn{4}{|c|}{Precyzja 64-bitowa} \\
+            \hline
+            det\_2x2 & 50118 & 11 & 49871\\
+            \hline
+            det\_2x2\_lib & 50117 & 9 & 49874\\
+            \hline
+            det\_3x3 & 50121 & 0 & 49879\\
+            \hline
+            det\_3x3\_lib & 50121 & 0 & 49879\\
+            \hline
+            \multicolumn{4}{|c|}{Precyzja 32-bitowa} \\
+            \hline
+            det\_2x2 & 0 & 100000 & 0\\
+            \hline
+            det\_2x2\_lib & 6619 & 86839 & 6542\\
+            \hline
+            det\_3x3 & 50121 & 0 & 49879\\
+            \hline
+            det\_3x3\_lib & 50121 & 0 & 49879\\
+            \hline
+          \end{tabular}
+          \caption{Rozkład punktów dla zbioru \ref{set:b}}
+          \label{Tab:b}
+        \end{table}
+
+        \begin{figure}[H]
+          \includegraphics{./images/Uniform_1e-14_float64_0_calculate_2x2_determinant_lib.png}
+          \captionsetup{format=plain, labelsep=colon}
+          \caption{Graficzne przedstawienie punktów ze zbioru \ref{set:b}}
+          \label{fig:b64}
+        \end{figure}
+        \begin{figure}[H]
+          \includegraphics{./images/Uniform_1e-14_float32_0_calculate_2x2_determinant.png}
+          \captionsetup{format=plain, labelsep=colon}
+          \caption{Graficzne przedstawienie punktów ze zbioru \ref{set:b} dla funkcji det\_2x2 z precyzją 32-bitową}
+          \label{fig:b32}
+        \end{figure}
+        \noindent
+        Jak widać w tabeli \ref{Tab:b} wyniki są takie jak można by się spodziewać, oprócz dla wyliczania wyznacznika dla macierzy 2x2 z precyzją 32-bitową (wykres \ref{fig:b32}). Przyczynę tego można wypatrywać w tym, że z pomocą precyzji 32-bitowej nie da się przedstawić 10-cyfrowych liczb, które miały by niezerową liczbę jedności, a podanie danych do funkcji det\_2x2 i det\_2x2\_lib wymaga tej operacji.
+      
+      \pagebreak
+      \subsection{Zbiór \ref{set:c}}
+      Dla punktów ze zbioru \ref{set:c} dla każdej funkcji do wyliczenia wyznacznika, precyzji i tolerancji wynik to:
+      \begin{itemize}
+        \item po lewej: 509,
+        \item na linii: 0,
+        \item po prawej: 491.
+      \end{itemize}
+      \begin{figure}[H]
+        \includegraphics{./images/Circle_float64_0_calculate_2x2_determinant.png}
+        \captionsetup{format=plain, labelsep=colon}
+        \caption{Graficzne przedstawienie punktów ze zbioru \ref{set:c}}
+        \label{fig:c}
+      \end{figure}
+      \begin{minipage}{\textwidth}
+      \subsection{Zbiór \ref{set:d}}
+        \begin{table}[H]
+          \begin{tabular}{|p{3.7cm}|p{3.7cm}|p{3.7cm}|p{3.7cm}|}
+            \hline
+            Funkcja do wyliczania wyznacznika & Liczba punktów po lewej & Liczba punktów na linii & Liczba punktów po prawej\\
+            \hline
+            \multicolumn{4}{|c|}{Precyzja 64-bitowa} \\
+            \hline
+            \multicolumn{4}{|c|}{\(\varepsilon=0\)} \\
+            \hline
+            det\_2x2 & 140 & 732 & 128\\
+            \hline
+            det\_2x2\_lib & 154 & 686 & 160\\
+            \hline
+            det\_3x3 & 181 & 389 & 430\\
+            \hline
+            det\_3x3\_lib & 380 & 192 & 428\\
+            \hline
+            \multicolumn{4}{|c|}{\(\varepsilon=10^{-14}\)} \\
+            \hline
+            det\_2x2 & 428 & 748 & 119\\
+            \hline
+            det\_2x2\_lib & 143 & 703 & 154\\
+            \hline
+            det\_3x3 & 0 & 1000 & 0\\
+            \hline
+            det\_3x3\_lib & 16 & 889 & 95\\
+            \hline
+            \multicolumn{4}{|c|}{\(\varepsilon=10^{-12}\)} \\
+            \hline
+            det\_2x2 & 72 & 862 & 66\\
+            \hline
+            det\_2x2\_lib & 104 & 784 & 112\\
+            \hline
+            det\_3x3 & 0 & 1000 & 0\\
+            \hline
+            det\_3x3\_lib & 0 & 1000 & 0\\
+            \hline
+            \multicolumn{4}{|c|}{\(\varepsilon=10^{-10}\) oraz \(\varepsilon=10^{-8}\)} \\
+            \hline
+            det\_2x2 & 0 & 1000 & 0\\
+            \hline
+            det\_2x2\_lib & 0 & 1000 & 0\\
+            \hline
+            det\_3x3 & 0 & 1000 & 0\\
+            \hline
+            det\_3x3\_lib & 0 & 1000 & 0\\
+            \hline
+            \multicolumn{4}{|c|}{Precyzja 32-bitowa} \\
+            \hline
+            \multicolumn{4}{|c|}{\(\varepsilon=0\)} \\
+            \hline
+            det\_2x2 & 170 & 638 & 192\\
+            \hline
+            det\_2x2\_lib & 485 & 0 & 515\\
+            \hline
+            det\_3x3 & 340 & 395 & 265\\
+            \hline
+            det\_3x3\_lib & 520 & 40 & 440\\
+            \hline
+            \multicolumn{4}{|c|}{\(\varepsilon=10^{-14}\)} \\
+            \hline
+            det\_2x2 & 170 & 638 & 192\\
+            \hline
+            det\_2x2\_lib & 485 & 0 & 515\\
+            \hline
+            det\_3x3 & 340 & 395 & 265\\
+            \hline
+            det\_3x3\_lib & 456 & 165 & 379\\
+            \hline
+            \multicolumn{4}{|c|}{\(\varepsilon=10^{-12}\) oraz \(\varepsilon=10^{-10}\)} \\
+            \hline
+            det\_2x2 & 170 & 638 & 192\\
+            \hline
+            det\_2x2\_lib & 485 & 0 & 515\\
+            \hline
+            det\_3x3 & 340 & 395 & 265\\
+            \hline
+            det\_3x3\_lib & 447 & 179 & 374\\
+            \hline
+            \multicolumn{4}{|c|}{\(\varepsilon=10^{-8}\)} \\
+            \hline
+            det\_2x2 & 168 & 642 & 190\\
+            \hline
+            det\_2x2\_lib & 482 & 7 & 511\\
+            \hline
+            det\_3x3 & 339 & 398 & 263\\
+            \hline
+            det\_3x3\_lib & 446 & 183 & 371\\
+            \hline
+          \end{tabular}
+          \caption{Rozkład punktów dla zbioru \ref{set:d}}
+          \label{Tab:d}
+        \end{table}
+      \end{minipage}
+      \begin{figure}[H]
+        \includegraphics{./images/Line_float64_1e-08_calculate_2x2_determinant_lib.png}
+        \captionsetup{format=plain, labelsep=colon}
+        \caption{Graficzne przedstawienie punktów ze zbioru \ref{set:d} z poprawnie zakwalifikowanymi punktami}
+        \label{fig:d}
+      \end{figure}
+      Jak widać w tabeli \ref{Tab:d} wyniki są zróżnicowane dla różnych parametrów, ale jak się można było spodziewać dla większej tolerancji wiecęj punktów jest wykrywanych prawidłowo (na linii). Nie zakwalifikowanie dużej ilości punktów wynika z zaokrągleń stosowanych w arytmetyce komputerowej.
+      \section{Dane techniczne}
+\end{document}
