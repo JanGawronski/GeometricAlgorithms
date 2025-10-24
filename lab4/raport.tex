@@ -1,0 +1,116 @@
+\documentclass[12pt, a4paper]{article}
+\usepackage{fullpage}
+\usepackage[T1]{fontenc}
+\usepackage{multicol}
+\usepackage{amsmath}
+\numberwithin{figure}{subsection}
+\numberwithin{table}{subsection}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{adjustbox}
+\usepackage{xcolor}
+\usepackage{caption}
+\renewcommand{\thefigure}{\textbf{\arabic{section}.\arabic{figure}}}
+\renewcommand{\figurename}{\textbf{Rysunek}}
+\renewcommand{\thetable}{\textbf{\arabic{section}.\arabic{table}}}
+\renewcommand{\tablename}{\textbf{Tabela}}
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    filecolor=black,      
+    urlcolor=black,
+    pdftitle={Przecinanie odcinków},
+    pdfauthor={Jan Gawroński},
+    pdfpagemode=FullScreen,
+    }
+
+\title{\huge{Sprawozdanie z ćwiczenia 4.} \break \Large{Przecinanie odcinków}}
+\author{\large{Jan Gawroński}}
+\date{03.12.2024}
+
+\begin{document}
+  \maketitle
+  \section{Wstęp}
+    \subsection{Cel ćwiczenia}
+        Celem ćwiczenia jest zapoznanie się z algorytmem zamiatania wyznaczającym przecięcia się odcinków na płaszczyźnie oraz jego implementacja w dwóch wariantach: sprawdzanie, czy jakakolwiek para odcinków się przecina oraz obliczanie wszystkich punktów przecięć odcinków, a także wizualizacja wyników.
+    \subsection{Wstęp teoretyczny} \label{sec:theory}
+    Algorytm zamiatania w ogólności wykorzystuje tzw. miotłę oraz pomocnicze struktury: strukturę zdarzeń Q oraz strukturę stanu T. W przypadku problemu rozważanego w ramach tego laboratorium, miotłą jest prosta równoległa do osi OY.\\
+    Dla uproszczenia programu następujące ułożenia odcinków są niedopuszczalne:
+    \begin{itemize}
+        \item odcinki pionowe,
+        \item więcej niż 2 odcinki przecinające się w jednym miejscu,
+        \item dwa odcinki o tych samych współrzędnych x końców.
+    \end{itemize}
+    Kierunek zamiatania jest wzdłuż osi OX (w stronę rosnących x-ów). Przesuwanie miotły następuje w tym kierunku. Jako stan miotły rozumiemy zbiór odcinków przecinających miotłę. Miotła zatrzymuje się w punktach zdarzeń, którymi są końce odcinków oraz wykryte punkty przecięć. To właśnie tutaj następuje aktualizacja stanu miotły oraz testy przecięć.
+    Informacje o zdarzeniach przechowujemy w strukturze zdarzeń, z kolei informacje potrzebne do obliczeń przechowujemy w strukturze stanu. Struktura stanu jest aktualizowana w każdym zdarzeniu. Na zamiecionym obszarze (czyli na lewo od miotły) znane jest rozwiązanie badanego problemu dla zdarzeń należących do tego obszaru, natomiast przecięcia na prawo od miotły są nieznane. Złożoność obliczeniowa algorytmu to \((P + n)\log{n}\), gdzie $n$ to liczba odcinków, a $P$ to liczba przecięć.
+    \pagebreak
+  \section{Realizacja ćwiczenia}
+    Najpierw przygotowano funkcję do przyjmowania odcinków zadawanych myszką oraz funkcję losującą odcinki. Następnie zaimplementowano algorytm do znajdowania przecięć w dwóch wersjach. Pierwsza to sprawdzanie czy jest choć jedno przecięcie i druga to znajdowanie wszystkich przecięć. W pierwszej struktura zdarzeń to posortowana lista, a drugiej kolejka priorytetowa (PriorityQueue z biblioteki queue). W obu struktura stanu to samobalansujące się drzewo binarne (SortedSet z biblioteki sortedcontainers). Znalezione przecięcia wpisywane są do tablicy mieszającej w postaci krotki indeksów odcinków co sprawia, że to samo przecięcie nie zostanie znalezione dwa razy.
+
+    \noindent
+    Zbiory odcinków, na których przetestowano algorytm:
+        \begin{multicols}{2}
+            \begin{figure}[H]
+                \includegraphics[width=0.5\textwidth]{images/dense.png}
+                \caption{Zbiór odcinków z dużą ilością przecięć}
+                \label{set:1}
+            \end{figure}
+            \begin{figure}[H]
+                \includegraphics[width=0.5\textwidth]{images/double_intersection.png}
+                \caption{Zbiór odcinków testujący czy algorytm wykryje przecięcie tylko raz}
+                \label{set:3}
+            \end{figure}
+            \begin{figure}[H]
+                \includegraphics[width=0.5\textwidth]{images/rare.png}
+                \caption{Zbiór odcinków z małą ilością przecięć}
+                \label{set:2}
+            \end{figure}
+            \begin{figure}[H]
+                \includegraphics[width=0.5\textwidth]{images/no_intersection.png}
+                \caption{Zbiór odcinków bez przecięć}
+                \label{set:4}
+            \end{figure}
+        \end{multicols}
+  \section{Wyniki i analiza}
+  Algorytm poprawnie sprawdził czy występuje co najmniej jedno przecięcie.
+ \begin{table}[H]
+  \adjustbox{center}{
+          \begin{tabular}{|>{\centering\arraybackslash}p{0.2\textwidth}|>{\centering\arraybackslash}p{0.2\textwidth}|>{\centering\arraybackslash}p{0.2\textwidth}|>{\centering\arraybackslash}p{0.2\textwidth}|}
+            \hline
+            \textbf{Zbiór z rysunku \ref{set:1}} & \textbf{Zbiór z rysunku \ref{set:2}} & \textbf{Zbiór z rysunku \ref{set:3}} & \textbf{Zbiór z rysunku \ref{set:4}}  
+            \\
+            \hline
+            Tak & Tak & Tak & Nie \\
+            \hline
+          \end{tabular}
+        }
+        \captionsetup{format=plain, labelsep=colon}
+        \caption{Czy istnieje przecięcie odcinków z danego zbioru}
+        \label{tab:a}
+        \end{table}
+\noindent  
+Algorytm poprawnie znalazł liczbę przecięć.
+ \begin{table}[H]
+  \adjustbox{center}{
+          \begin{tabular}{|>{\centering\arraybackslash}p{0.2\textwidth}|>{\centering\arraybackslash}p{0.2\textwidth}|>{\centering\arraybackslash}p{0.2\textwidth}|>{\centering\arraybackslash}p{0.2\textwidth}|}
+            \hline
+            \textbf{Zbiór z rysunku \ref{set:1}} & \textbf{Zbiór z rysunku \ref{set:2}} & \textbf{Zbiór z rysunku \ref{set:3}} & \textbf{Zbiór z rysunku \ref{set:4}}  
+            \\
+            \hline
+            9 & 1 & 1 & 0 \\
+            \hline
+          \end{tabular}
+        }
+        \captionsetup{format=plain, labelsep=colon}
+        \caption{Ilość przecięć odcinków z danego zbioru}
+        \label{tab:b}
+        \end{table}
+  
+  \section{Dane techniczne}
+    Dane oraz wykresy zostały uzyskane za pomocą języka Python 3.12.7 na procesorze AMD Ryzen 5 2600X o architekturze x86-64. System operacyjny to Linux z jądrem 6.12.1.arch1-1. Dane są przechowywane jak i obliczanie z 64-bitową precyzją. Wykresy jak i wprowadzanie linii myszką odbywa się przy użyciu biblioteki Matplotlib.
+  \section{Podsumowanie}
+  Testowane zbiory odcinków miały różną specyfikę, aby móc przetestować program w różnych warunkach. Na wszystkich program poradził sobie, co widać także na rysunkach i animacjach wygenerowanych przez program.   
+\end{document}
