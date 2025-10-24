@@ -1,0 +1,122 @@
+\documentclass[12pt, a4paper]{article}
+\usepackage{fullpage}
+\usepackage[T1]{fontenc}
+\usepackage{multicol}
+\usepackage{amsmath}
+\numberwithin{figure}{subsection}
+\numberwithin{table}{subsection}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{adjustbox}
+\usepackage{xcolor}
+\usepackage{caption}
+\renewcommand{\thefigure}{\textbf{\arabic{section}.\arabic{subsection}.\arabic{figure}}}
+\renewcommand{\figurename}{\textbf{Rysunek}}
+\renewcommand{\thetable}{\textbf{\arabic{section}.\arabic{subsection}.\arabic{table}}}
+\renewcommand{\tablename}{\textbf{Tabela}}
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    filecolor=black,      
+    urlcolor=black,
+    pdftitle={Triangulacja wielokątów monotonicznych},
+    pdfauthor={Jan Gawroński},
+    pdfpagemode=FullScreen,
+    }
+
+\title{\huge{Sprawozdanie z ćwiczenia 3.} \break \Large{Triangulacja wielokątów monotonicznych} }
+\author{\large{Jan Gawroński}}
+\date{19.11.2024}
+
+\begin{document}
+  \maketitle
+  \section{Wstęp}
+    \subsection{Cel ćwiczenia}
+        Celem ćwiczenia jest zapoznanie się z zagadnieniami monotoniczności wielokątów oraz implementacja algorytmów: sprawdzania, czy wielokąt jest y-monotoniczny; klasyfikacji wierzchołków w dowolnym wielokącie; triangulacji wielokąta monotonicznego, a także wizualizacja i opracowanie wyników.
+    \subsection{Wstęp teoretyczny} \label{sec:theory}
+        \noindent
+        Wielokąt prosty nazywamy y-monotonicznym, gdy jego brzeg można podzielić na dwa spójne łańcuchy takie, że w jednym współrzędna y wyłącznie rośnie, a w drugim wyłącznie maleje.\\
+        \noindent
+        \begin{minipage}{0.7\textwidth}
+        
+        Wierzchołki w wielokącie można przypisać do 5 kategorii:
+        \begin{itemize}
+            \item \textcolor[HTML]{00cc00}{\textbf{początkowe}}, gdy obaj jego sąsiedzi leżą poniżej i kąt wewnętrzny jest mniejszy niż $\pi$,
+            \item \textcolor[HTML]{ff0000}{\textbf{końcowe}}, gdy obaj jego sąsiedzi leżą powyżej i kąt wewnętrzny jest mniejszy niż $\pi$,
+            \item \textcolor[HTML]{bbe0e3}{\textbf{dzielące}}, gdy obaj jego sąsiedzi leżą poniżej i kąt wewnętrzny jest większy niż $\pi$,
+            \item \textcolor[HTML]{333399}{\textbf{łączące}}, gdy obaj jego sąsiedzi leżą powyżej i kąt wewnętrzny jest większy niż $\pi$,
+            \item \textcolor[HTML]{663300}{\textbf{prawidłowe}}, gdy jeden sąsiad jest powyżej, a drugi poniżej.
+        \end{itemize}
+        \end{minipage}%
+        \hspace{0.05\textwidth}%
+        \begin{minipage}{0.3\textwidth}
+            \begin{figure}[H]
+                \includegraphics[width=\textwidth]{images/nonmonotonic.png}
+                \caption{Wielokąt nie y-monotoniczny}
+            \end{figure}
+        \end{minipage}
+
+        \noindent
+        Wielokąt jest y-monotoniczny, gdy nie zawiera wierzchołków łączących i dzielących.
+        
+  \section{Realizacja ćwiczenia}
+        Najpierw dostosowano aplikację graficzną do wymagań ćwiczenia - umożliwiono zadawanie wielokątów przy użyciu myszki oraz ich zapis jak i odczyt do pliku. Funkcja do wprowadzania wielokątów jest przystosowana do zadawania punktów przeciwnie do ruchem wskazówek zegara. \\
+        Następnie przygotowano funkcję sprawdzającą y-monotoniczność zgodnie z sekcją \ref{sec:theory} wielokąta poprzez przypisanie wierzchołków do kategorii i sprawdzenie czy posiada wierzchołki łączące i dzielące. \\
+        Kolejnym krokiem było przygotowanie funkcji triangulacji wielokąta monotonicznego i zastosowanie jej do następujących wielokątów monotonicznych: \\
+        \begin{multicols}{2}
+            \begin{figure}[H]
+                \includegraphics[width=0.5\textwidth]{images/polygonA.png}
+                \caption{Wielokąt A}
+            \end{figure}
+            \begin{figure}[H]
+                \includegraphics[width=0.5\textwidth]{images/polygonC.png}
+                \caption{Wielokąt C}
+            \end{figure}
+            \begin{figure}[H]
+                \includegraphics[width=0.5\textwidth]{images/polygonB.png}
+                \caption{Wielokąt B}
+            \end{figure}
+            \begin{figure}[H]
+                \includegraphics[width=0.5\textwidth]{images/polygonD.png}
+                \caption{Wielokąt D}
+            \end{figure}
+        \end{multicols}
+  \section{Wyniki i analiza}
+        \subsection{Wielokąt A}
+        Wielokąt A został wybrany jako testowy przykład, że algorytm działa.
+        \begin{figure}[H]
+            \includegraphics[width=\textwidth]{images/polygonAsteps.png}
+            \caption{Kroki triangulacji wielokąta A}
+        \end{figure}
+        \pagebreak
+        \subsection{Wielokąt B}
+        Wielokąt B został wybrany, żeby pokazać jak algorytm radzi sobie z łączeniem wierzchołków z drugiego łańcucha, gdy pierwszy jest pusty.
+        \begin{figure}[H]
+            \includegraphics[width=\textwidth]{images/polygonBsteps.png}
+            \caption{Wybrane kroki triangulacji wielokąta B}
+        \end{figure}
+        \pagebreak
+        \subsection{Wielokąt C}
+        Wielokąt C został wybrany, żeby pokazać jak algorytm radzi sobie z naprzemienną zmianą łańcucha. 
+        \begin{figure}[H]
+            \includegraphics[width=\textwidth]{images/polygonCsteps.png}
+            \caption{Wybrane kroki triangulacji wielokąta C}
+        \end{figure}
+        \pagebreak
+        \subsection{Wielokąt D}
+        Wielokąt D został wybrany, żeby pokazać jak algorytm radzi sobie z wcięciami w jednym łańcuchu, gdy drugi łańcuch jest pusty.
+        \begin{figure}[H]
+            \includegraphics[width=\textwidth]{images/polygonDsteps.png}
+            \caption{Wybrane kroki triangulacji wielokąta D}
+        \end{figure}
+        \pagebreak
+
+
+  \section{Dane techniczne}
+    Dane oraz wykresy zostały uzyskane za pomocą języka Python 3.12.7 na procesorze AMD Ryzen 5 2600X o architekturze x86-64. System operacyjny to Linux z jądrem 6.11.8.arch1-2. Dane są przechowywane jak i obliczanie z 64-bitową precyzją. Trójkąty przechowywane są jako krotki indeksów wierzchołków wielokąta między którymi trzeba przeprowadzić prostą, aby utworzył się trójkąt. Wykresy jak i wprowadzanie wielokątów myszką odbywa się przy użyciu biblioteki Matplotlib.
+  \section{Podsumowanie}
+    Testowane wielokąty miały różną specyfikę. Dobierano je, aby sprawdzić, czy program w procesie triangulacji nie generuje błędnych przekątnych, takich jak te wychodzące poza wielokąt, pokrywające się z bokiem lub przecinające inne już dodane przekątne. Takie błędy uniemożliwiłyby uzyskanie poprawnej triangulacji. Program zadziałał poprawnie przyjętych wielokątów testowych. Świadczą o tym wygenerowane rysunki, na których można przeanalizować utworzone trójkąty.
+\end{document}
