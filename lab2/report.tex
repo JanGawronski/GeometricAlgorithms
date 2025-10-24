@@ -1,0 +1,174 @@
+\documentclass[12pt, a4paper]{article}
+\usepackage{fullpage}
+\usepackage[T1]{fontenc}
+\usepackage{multicol}
+\usepackage{amsmath}
+\numberwithin{figure}{subsection}
+\numberwithin{table}{subsection}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{adjustbox}
+\usepackage{caption}
+\renewcommand{\thefigure}{\textbf{\arabic{section}.\arabic{subsection}.\arabic{figure}}}
+\renewcommand{\figurename}{\textbf{Wykres}}
+\renewcommand{\thetable}{\textbf{\arabic{section}.\arabic{subsection}.\arabic{table}}}
+\renewcommand{\tablename}{\textbf{Tabela}}
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    filecolor=black,      
+    urlcolor=black,
+    pdftitle={Otoczka wypukła},
+    pdfauthor={Jan Gawroński},
+    pdfpagemode=FullScreen,
+    }
+
+\title{\huge{Sprawozdanie z ćwiczenia 2.} \break \Large{Otoczka wypukła} }
+\author{\large{Jan Gawroński}}
+\date{5.11.2024}
+
+\begin{document}
+  \maketitle
+  \section{Wstęp}
+  \subsection{Cel ćwiczenia}
+  Celem ćwiczenia jest implementacja algorytmów Grahama i Jarvisa znajdowania otoczki wypukłej i porównanie wydajności oraz zastosowanie ich do znalezienia otoczek wypukłych dla wybranych zbiorów punktów, a także wizualizacja i opracowanie wyników.
+  \subsection{Realizacja ćwiczenia}
+    Wygenerowano 4 zbiory punktów używając funkcji random() z biblioteki random:
+    \begin{enumerate}[label=\alph*)]
+      \item \label{set:a} 100 punktów ze zbioru \([-100, 100]^2\),
+      \item \label{set:b} 100 punktów leżących na okręgu o środku \(O=(0,0)\) i promieniu \(R=10\),
+      \item \label{set:c} 100 punktów leżących na bokach prostokąta o wierzchołkach (-10, 10), (-10,-10), (10,-10), (10,10),
+      \item \label{set:d} 94 punkty leżące na bokach kwadratu o wierzchołkach (0, 0), (10, 0), (10, 10), (0, 10), rozmieszczone tak, że 4 punkty leżą na wierzchołkach, po 25 punktów jest na bokach kwadratu leżących na osiach układu współrzędnych i po 20 na przekątnych.
+    \end{enumerate}
+  Następnie na ww. zbiorach zastosowano algorytm Grahama (złożoność obliczeniowa \(O(n \log n)\)) oraz algorytm Jarvisa (złożoność obliczeniowa \(O(nh)\), \(h\) - liczność otoczki wypukłej) do obliczenia otoczki wypukłej.
+  \pagebreak
+  \section{Wyniki i analiza}
+    \subsection{Zbiór \ref{set:a}}
+      Ze 100 punktów oba algorytmy zakwalifikowały 14 do otoczki wypukłej.
+      \begin{figure}[H]
+        \includegraphics[width=\textwidth]{images/uniform.png}
+        \captionsetup{format=plain, labelsep=colon}
+        \caption{Otoczka wypukła dla punktów ze zbioru \ref{set:a}}
+        \label{fig:a}
+      \end{figure}
+      \begin{table}[H]
+  \adjustbox{center}{
+          \begin{tabular}{|>{\centering\arraybackslash}p{3cm}|>{\centering\arraybackslash}p{5cm}|>{\centering\arraybackslash}p{5cm}|}
+            \hline
+            \textbf{Ilość punktów} & \textbf{Czas wykonania dla algorytmu Grahama} [s] & \textbf{Czas wykonania dla algorytmu Jarvisa} [s] 
+            \\
+            \hline
+            \(10^4\) & 0,1761 & 0,2254\\
+            \hline
+            \(10^5\) & 2,1964 & 2,9917 \\
+            \hline
+            \(10^6\) & 28,7467 & 34,8710 \\
+            \hline
+          \end{tabular}
+        }
+        \captionsetup{format=plain, labelsep=colon}
+        \caption{Porównanie czasu wykonania dla zbioru \ref{set:a}}
+        \label{tab:a}
+        \end{table}
+    
+      \noindent
+      Oba algorytmy zadziałały poprawnie i znalazły otoczkę wypukłą. Jak widać w tabeli \ref{tab:b} algorytm Grahama wykonał zadanie szybciej niż algorytm Jarvisa. 
+    \pagebreak
+    \subsection{Zbiór \ref{set:b}}
+      Oba algorytmy zakwalifikowały wszystkie 100 punktów do otoczki wypukłej.
+      \begin{figure}[H]
+        \includegraphics[width=\textwidth]{images/circle.png}
+        \captionsetup{format=plain, labelsep=colon}
+        \caption{Otoczka wypukła dla punktów ze zbioru \ref{set:b}}
+        \label{fig:b}
+      \end{figure}
+    \begin{table}[H]
+        \adjustbox{center}{
+          \begin{tabular}{|>{\centering\arraybackslash}p{3cm}|>{\centering\arraybackslash}p{5cm}|>{\centering\arraybackslash}p{5cm}|}
+            \hline
+            \textbf{Ilość punktów} & \textbf{Czas wykonania dla algorytmu Grahama} [s] & \textbf{Czas wykonania dla algorytmu Jarvisa} [s] 
+            \\
+            \hline
+            \(10^2\) & 0,0009 & 0,0116 \\
+            \hline
+            \(10^3\) & 0,0125 & 1,1613 \\
+            \hline
+            \(10^4\) & 0,1776 & 108,9654 \\
+            \hline
+          \end{tabular}
+        }
+        \captionsetup{format=plain, labelsep=colon}
+        \caption{Porównanie czasu wykonania dla zbioru \ref{set:b}}
+        \label{tab:b}
+        \end{table}
+      \noindent
+      W tabeli \ref{tab:b} można zauważyć ogromną przewagę algorytmu Grahama w przypadku zbioru punktów na okręgu. Wynika to z tego, że wszystkie punkty należą do otoczki wypukłej co jest najgorszym przypadkiem dla złożoności algorytmu Jarvisa, ponieważ gdy \(n=h\) to złożoność algorytmu Jarvisa to \(O(n^2)\).
+    \pagebreak
+    \subsection{Zbiór \ref{set:c}}
+      Oba algorytmy zakwalifikowały 8 punktów do otoczki wypukłej.
+      \begin{figure}[H]
+        \includegraphics[width=\textwidth]{images/rectangle.png}
+        \captionsetup{format=plain, labelsep=colon}
+        \caption{Otoczka wypukła dla punktów ze zbioru \ref{set:c}}
+        \label{fig:c}
+      \end{figure}
+    \begin{table}[H]
+        \adjustbox{center}{
+          \begin{tabular}{|>{\centering\arraybackslash}p{3cm}|>{\centering\arraybackslash}p{5cm}|>{\centering\arraybackslash}p{5cm}|}
+            \hline
+            \textbf{Ilość punktów} & \textbf{Czas wykonania dla algorytmu Grahama} [s] & \textbf{Czas wykonania dla algorytmu Jarvisa} [s] 
+            \\
+            \hline
+            \(10^4\) & 0,1848 & 0,1043 \\
+            \hline
+            \(10^5\) & 2,4828 & 1,1494 \\
+            \hline
+            \(10^6\) & 28,5302 & 10,7622 \\
+            \hline
+          \end{tabular}
+        }
+        \captionsetup{format=plain, labelsep=colon}
+        \caption{Porównanie czasu wykonania dla zbioru \ref{set:c}}
+        \label{tab:c}
+        \end{table}
+      \noindent
+      Tabela \ref{tab:c} pokazuje przewagę algorytmu Jarvisa dla zbioru punktów rozmieszczonych na prostokącie, gdzie liczność otoczki wypukłej to maksymalnie 8, więc algorytm Jarvisa ma złożoność liniową. Taki zbiór danych dobrze testuje również jak algorytm radzi sobie z punktami współliniowymi.
+    \pagebreak
+    \subsection{Zbiór \ref{set:d}}
+      Tylko 4 punkty na rogach zostały zakwalifikowane do otoczki wypukłej.
+      \begin{figure}[H]
+        \includegraphics[width=\textwidth]{images/square.png}
+        \captionsetup{format=plain, labelsep=colon}
+        \caption{Otoczka wypukła dla punktów ze zbioru \ref{set:d}}
+        \label{fig:d}
+      \end{figure}
+      \begin{table}[H]
+        \adjustbox{center}{
+          \begin{tabular}{|>{\centering\arraybackslash}p{3cm}|>{\centering\arraybackslash}p{5cm}|>{\centering\arraybackslash}p{5cm}|}
+            \hline
+            \textbf{Ilość punktów} & \textbf{Czas wykonania dla algorytmu Grahama} [s] & \textbf{Czas wykonania dla algorytmu Jarvisa} [s] 
+            \\
+            \hline
+            \(10^4\) & 0,0884 & 0,0439 \\
+            \hline
+            \(10^5\) & 0,9732 & 0,4348 \\
+            \hline
+            \(10^6\) & 11,2897 & 4,4662 \\
+            \hline
+          \end{tabular}
+        }
+        \captionsetup{format=plain, labelsep=colon}
+        \caption{Porównanie czasu wykonania dla zbioru \ref{set:d}}
+        \label{tab:d}
+        \end{table}
+      \noindent
+      Podobnie jak w przypadku zbioru \ref{set:c}, na zbiorze \ref{set:d} algorytm Jarvisa ma złożoność liniową, i ta przewaga jest widoczna w tabeli \ref{tab:d}. Zbiór \ref{set:d} również sprawdza, czy w algorytmie Grahama sortowanie punktów jest zrobione poprawnie, jako że jest wiele par punktów, które są współliniowe z punktem (0,0). 
+    \pagebreak
+  \section{Dane techniczne}
+    Dane oraz wykresy zostały uzyskane za pomocą języka Python 3.12.7 na procesorze AMD Ryzen 5 2600X o architekturze x86-64. System operacyjny to Linux z jądrem 6.11.6.arch1-1. W algorytmach zastosowano tolerancję względem zera na poziomie \(10^{-12}\), a wartości przechowywano jak i przeliczano używając precyzji 64-bitowej.
+  \section{Podsumowanie}
+    Dla wszystkich zbiorów danych oba algorytmy poprawnie znalazły otoczkę wypukłą. Zadane zbiory danych testowały przypadki graniczne algorytmów (okrąg, gdzie wszystkie punkty mają być w otoczce - zbiór \ref{set:b}, jak i prostokąt, gdzie tylko punkty na rogach są w otoczce - zbiór \ref{set:c} i \ref{set:d}).
+\end{document}

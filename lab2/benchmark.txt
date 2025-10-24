@@ -1,0 +1,40 @@
+uniform
+	10**4
+		Graham qualified 21 points in 0.17603588104248047 seconds
+		Jarvis qualified 21 points in 0.22003602981567383 seconds
+	10**5
+		Graham qualified 28 points in 2.1964492797851562 seconds
+		Jarvis qualified 28 points in 2.9917914867401123 seconds
+	10**6
+		Graham qualified 32 points in 28.746787309646606 seconds
+		Jarvis qualified 32 points in 34.871094703674316 seconds
+circle
+	10**2
+		Graham qualified 100 points in 0.0009591579437255859 seconds
+		Jarvis qualified 100 points in 0.011632680892944336 seconds
+	10**3
+		Graham qualified 1000 points in 0.012098550796508789 seconds
+		Jarvis qualified 1000 points in 1.1613731384277344 seconds
+	10**4
+		Graham qualified 9998 points in 0.17768025398254395 seconds
+		Jarvis qualified 9999 points in 108.96548557281494 seconds
+rectangle
+	10**4
+		Graham qualified 8 points in 0.18487834930419922 seconds
+		Jarvis qualified 8 points in 0.10433268547058105 seconds
+	10**5
+		Graham qualified 8 points in 2.4828238487243652 seconds
+		Jarvis qualified 8 points in 1.1494176387786865 seconds
+	10**6
+		Graham qualified 8 points in 28.53021502494812 seconds
+		Jarvis qualified 8 points in 10.762299060821533 seconds
+square
+	10**4
+		Graham qualified 4 points in 0.08843731880187988 seconds
+		Jarvis qualified 4 points in 0.043962717056274414 seconds
+	10**5
+		Graham qualified 4 points in 0.9732403755187988 seconds
+		Jarvis qualified 4 points in 0.43489623069763184 seconds
+	10**6
+		Graham qualified 4 points in 11.289736986160278 seconds
+		Jarvis qualified 4 points in 4.466281890869141 seconds
